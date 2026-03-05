@@ -1,0 +1,41 @@
+
+ path= /article 匹配defaultlayout.vue
+ 在defaultlayout.vue中，包含三个组件
+ 1.header.vue
+ 2.sidebar.vue
+ 3.content.vue
+ 4.footer.vue
+ 请问在header.vue中 ，应该存放什么内容？还有sidebar.vue,footer.vue中，应该存放什么内容？
+
+content.vue是存放内容的主要区域，所以通过router-view,component:is来进行内容切换,包含
+1.homeview.vue: path = /article 或者/article/list (也就意味：当path=/article时，在content.vue 中router-homeview.vue),
+在每次路由进入homeview.vue时，需要将后台请求的列表数据传递给articleList.vue进行显示，所以是否是在beforeRouterEnter中获取数据，
+还是beforeRouteUpdate中获取数据？又或者是在进入homevie.vue中后，在onmounted中获取数据？请详细说明不同选择的优缺点。
+
+
+在homeview.vue中，包含四个组件：
+1.1.articleList.vue：文章预览列表---接受homeview.vue传递的articlePreviewList数据,包含articlePrevItem.vue组件，该组件只显示部分article信息，，v-for:articlePreviewList,articlePreItem.vue 需要能触发 文章详细请求，router.push(article.id)跳转到articleDetail.vue
+1.2.categoryNav.vue ：文章分类导航 
+1.3.tagNav.vue:标签导航
+1.4.searchBar.vue:搜索框
+1.5 pageBar.vue: 页码导航
+还应该有 按文章热度排序，按文章时间排序，按文章评论数排序 等等选项
+homeview.vue中应该包含 搜索button,将搜索框的搜索内容，已选择的分类，标签，向后台服务器发起请求，返回后再次渲染homeview.vue,
+这里是选择使用router.push()还是router.replace()?请详细说明不同选择的优缺点。
+
+2. articleView.vue:文章详情页： path=/article/:id
+当在articlePreviewItem.vue中发起 详细请求时，请求后台服务器，返回数据后，将数据渲染到articleView.vue
+包含以下两个组件：
+1.articleItem.vue: 文章内容组件：显示文章标题，摘要，作者，时间，点击数，点赞数，评论数，阅读数，点赞按钮，评论按钮，收藏按钮，分享按钮，文章内容。需要包含markdownEditor.vue组件进行内容渲染
+2.commentSection.vue: 评论组件:显示评论列表，分页，评论输入框，提交按钮，取消按钮，并且包含以下两个组件
+2.1 commentItem.vue: 评论item组件:显示评论信息，时间，用户名，内容，点赞数，评论数，点赞按钮，评论按钮，删除按钮，有 是否根节点的属性，根节点有commentItemlist子节点列表，子节点要有父节点信息
+2.2 commentForm.vue: 评论表单组件:显示评论输入框，提交按钮，取消按钮
+
+3. articleEdit.vue: path=/article/:id/edit 文章编辑组件：同articleDetail.vue一样，需要向后台请求article详细数据，
+将文章数据显示，允许进行修改，重点是article.content,后台传入的content是markdown格式，使用在当前vue中，要使用martkdownEditor组件，一边修改原markdown格式的内容，并且还要显示为html格式，所以需要使用markdownEditor组件
+提交button进行提交请求，请求时，loadingSpinner进行页面加载阻塞，loadingSpinner是什么组件？
+请求成功后，router.push('/article')跳转到文章列表页面或者 选择 router.push('/article/:id) 跳转到文章详情页面
+
+4. publishArticle. vue:path= /article/publish 发表文章组件：
+将新增的文章数据提交后台，router.push('/article')跳转到文章列表页面或者 选择 router.push('/article/:id) 跳转到文章详情页面
+

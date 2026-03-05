@@ -1,0 +1,50 @@
+import apiClient from "../index"
+import type { ApiResponse, ArticleQueryParams, ArticlePreview, ArticleIsLikedParams,ArticleLikeParams,ArticleDetail, ArticlePublishParams, ListDto,ArticleHotParams, ArticleEditParams } from "./type"
+import type { AxiosResponse } from "axios"
+import constants from "../../utils/constants"
+
+// 获取文章预览列表
+export const getPreviewArticleList = async (params: ArticleQueryParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
+    try {
+        // 由于响应拦截器已经返回了 response.data，这里直接返回结果
+        const response = await apiClient.post(constants.article_list_url, JSON.stringify(params))
+        return response
+    } catch (error) {
+        console.log('请求文章列表失败: ', error)
+        throw error
+    }
+}
+
+// 获取文章详情
+export const getArticleDetail = async (params: number): Promise<ApiResponse<ArticleDetail>> => {
+    const response = await apiClient.get(constants.article_detail_url + params)
+    // 由于响应拦截器已经处理了响应，直接返回
+    return response
+}
+
+// 发布文章
+export const publishArticle = async (params: ArticlePublishParams): Promise<ApiResponse<null>> => {
+    const response = await apiClient.post(constants.article_publish_url, JSON.stringify(params))
+    // 由于响应拦截器已经处理了响应，直接返回
+    return response
+}
+
+// 修改文章
+export const editArticle = async (params: ArticleEditParams): Promise<ApiResponse<null>> => {
+    const response = await apiClient.post(constants.article_edit_url, JSON.stringify(params))
+    // 由于响应拦截器已经处理了响应，直接返回
+    return response
+}
+
+export const getHotArticleList = async (params: ArticleHotParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
+    const response = await apiClient.get(constants.article_hot_url, {params:  params})
+    return response
+}
+export const articleLike = async (params: ArticleLikeParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
+    const response = await apiClient.post(constants.article_like_url, JSON.stringify(params))
+    return response
+}
+export const articleIsLiked = async (params: ArticleIsLikedParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
+    const response = await apiClient.get(constants.article_isLiked_url, {params:  params})
+    return response
+}
