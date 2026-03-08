@@ -1,5 +1,5 @@
 import apiClient from "../index"
-import type { ApiResponse, ArticleQueryParams, ArticlePreview, ArticleIsLikedParams,ArticleLikeParams,ArticleDetail, ArticlePublishParams, ListDto,ArticleHotParams, ArticleEditParams } from "./type"
+import type { ApiResponse, ArticleQueryParams, ArticlePreview,DynamicData,ToggleLikeParams,ToggleLikeResponse, ArticleDetail, ArticlePublishParams, ListDto,ArticleHotParams, ArticleEditParams } from "./type"
 import type { AxiosResponse } from "axios"
 import constants from "../../utils/constants"
 
@@ -40,11 +40,29 @@ export const getHotArticleList = async (params: ArticleHotParams): Promise<ApiRe
     const response = await apiClient.get(constants.article_hot_url, {params:  params})
     return response
 }
-export const articleLike = async (params: ArticleLikeParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
-    const response = await apiClient.post(constants.article_like_url, JSON.stringify(params))
+export const articleLike = async (params: string): Promise<ApiResponse<number>> => {
+    const response = await apiClient.get(constants.article_like_url+params)
     return response
 }
-export const articleIsLiked = async (params: ArticleIsLikedParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
-    const response = await apiClient.get(constants.article_isLiked_url, {params:  params})
+export const articleCancelLiked = async (params: string):Promise<ApiResponse<number>> => {
+    const response = await apiClient.delete(constants.article_cancel_like_url+params)
+    return response
+}
+export const articleIsLiked = async (params: string): Promise<ApiResponse<boolean>> => {
+    const response = await apiClient.get(constants.article_isLiked_url+params)
+    return response
+}
+export const toggleLike = async (params: ToggleLikeParams): Promise<ApiResponse<ToggleLikeResponse>> => {
+    const response = await apiClient.post(constants.article_toggle_like_url,JSON.stringify(params))
+    return response
+}
+
+
+export const getArticleViewCount = async (params: string): Promise<ApiResponse<number>> => {
+    const response = await apiClient.get(constants.article_view_count_url+params)
+    return response
+}
+export const getDynamicData = async (params: string): Promise<ApiResponse<DynamicData>> => {
+    const response = await apiClient.get(constants.article_dynamic_data_url+params)
     return response
 }

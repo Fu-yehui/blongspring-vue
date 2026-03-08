@@ -5,6 +5,8 @@ import { refreshToken } from './modules'
 
 // 刷新锁：防止重复刷新
 let isRefreshing = false
+// 刷新任务 Promise，用于同步
+let refreshPromise: Promise<boolean | string> | null = null
 // 请求队列：等待刷新完成的请求
 let refreshSubscribers: Array<(token: string | null) => void> = []
 
@@ -55,42 +57,60 @@ api.interceptors.request.use(
   }
 )
 const refresh = async () => {
-  // 如果正在刷新，返回 Promise 等待刷新完成
-  if (isRefreshing) {
-    console.log('token 正在刷新中，加入等待队列')
-    return new Promise<string>((resolve) => {
-      subscribeTokenRefresh((token: string | null) => {
-        resolve(token || '')
-      })
-    })
+  // 如果正在刷新，等待刷新完成并返回新 token
+  if (isRefreshing && refreshPromise) {
+    console.log('token 正在刷新中，等待刷新完成')
+    const result = await refreshPromise
+    // 如果返回的是 token 字符串，直接使用
+    if (typeof result === 'string') {
+      return result
+    }
+    return result
   }
 
   const { useUserInfoStore } = await import('@/stores/userinfo')
   const userinfo = useUserInfoStore()
   console.log('refresh')
+
+  // 再次检查，防止在异步加载 store 期间其他请求已经开始了刷新
+  if (isRefreshing && refreshPromise) {
+    const result = await refreshPromise
+    if (typeof result === 'string') {
+      return result
+    }
+    return result
+  }
+
   if (userinfo.tokenNeedsRefresh()) {
     console.log('token needs refresh')
-    isRefreshing = true // 加锁
-    try {
-      const response = await refreshToken()
-      if (response.code === 200) {
-        console.log('token refresh success', response)
-        userinfo.setTokenAndExpiration(response.data.token, response.data.expiration)
-        const newToken = response.data.token
-        onRefreshed(newToken) // 执行队列
-        return true
-      } else {
-        console.log('token refresh failed', response)
-        onRefreshed(null) // 刷新失败，通知队列
+    isRefreshing = true // 先加锁
+
+    // 创建刷新任务 Promise
+    refreshPromise = (async () => {
+      try {
+        const response = await refreshToken()
+        if (response.code === 200) {
+          console.log('token refresh success', response)
+          userinfo.setTokenAndExpiration(response.data.token, response.data.expiration)
+          const newToken = response.data.token
+          onRefreshed(newToken) // 执行队列
+          return true
+        } else {
+          console.log('token refresh failed', response)
+          onRefreshed(null) // 刷新失败，通知队列
+          return false
+        }
+      } catch (e) {
+        console.log(e)
+        onRefreshed(null) // 异常，通知队列
         return false
+      } finally {
+        isRefreshing = false // 释放锁
+        refreshPromise = null // 清空 Promise
       }
-    } catch (e) {
-      console.log(e)
-      onRefreshed(null) // 异常，通知队列
-      return false
-    } finally {
-      isRefreshing = false // 释放锁
-    }
+    })()
+
+    return refreshPromise
   }
   return false
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getArticleDetail, articleLike, articleIsLiked } from '@/api/modules/article'
+import { getArticleDetail, articleLike, articleCancelLiked,getDynamicData, articleIsLiked ,getArticleViewCount,toggleLike} from '@/api/modules/article'
 import type { ArticleDetail } from '@/api/modules/type'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import CommentItem from '@/components/business/CommentItem.vue'
@@ -22,32 +22,106 @@ const route = useRoute()
 const router = useRouter()
 const isLiked = ref(false)
 const userinfo = useUserInfoStore()
+const viewCount = ref(0)
+const commentCount = ref(0)
+const likeCount = ref(0)
 const handleLike = async () => {
-  console.log('操作点赞')
-  if (!userinfo || !userinfo.isLoggedIn) {
+  console.log('toggle like')
+  if (!userinfo || !userinfo.isLoggedIn ||!userinfo.isTokenValid) {
     error.value = '请先登录'
     return
   }
-
-  const params = {
-    userId: userinfo.user.id,
-    articleId: props.id,
-    isLiked: isLiked.value
-  }
   try {
-    const response = await articleLike(params)
+    const params = {articleId: props.id,isLiked: isLiked.value}
+    const response = await toggleLike(params)
+      if (response.code === 200) {
+        console.log('点赞操作成功', response)
+        isLiked.value = response.data?.isLiked
+        likeCount.value = response.data?.likeCount
+      } else if(response.code === 3003 || response.code === 3004){
+        console.log('点赞操作失败', response.message)
+      }else if(response.code === 429){
+          console.log('点赞操作失败', response.message)
+          alert(response.message)
+      }
+       
+  } catch (err) {
+    console.log('操作失败', err)
+    // error.value = '操作失败，请稍后重试'
+  }
+}
+// const handleLike = async () => {
+//   console.log('处理点赞操作')
+//   if (!userinfo || !userinfo.isLoggedIn) {
+//     error.value = '请先登录'
+//     return
+//   }
+//   try {
+//     let response = null
+//     if (isLiked.value) {
+//       response = await articleCancelLiked(props.id)
+//       if (response.code === 200) {
+//         console.log('取消点赞成功', response)
+//         isLiked.value = false
+//         likeCount.value = response.data !== null ? response.data : likeCount.value - 1
+//       } else {
+//         console.log('取消点赞失败', response.message)
+
+//       }
+//     } else {
+//       response = await articleLike(props.id)
+//       if (response.code === 200) {
+//         console.log('点赞成功', response)
+//         isLiked.value = true
+//         likeCount.value = response.data !== null ? response.data : likeCount.value + 1
+//       } else {
+//         console.log('点赞失败', response.message)
+//       }
+//     }
+//   } catch (err) {
+//     console.log('操作失败', err)
+//     // error.value = '操作失败，请稍后重试'
+//   }
+// }
+const handleDynamicData = async () => {
+  console.log('获取浏览量/点赞数/评论数')
+  try {
+    const response = await getDynamicData(props.id)
     if (response.code === 200) {
-      console.log('操作成功')
-      isLiked.value = !isLiked.value
+      console.log('DynamicData获取成功', response)
+      viewCount.value = response.data.viewCount
+      likeCount.value = response.data.likeCount
+      commentCount.value = response.data.commentCount
     } else {
-      console.log('操作失败', response.message)
+      console.log('DynamicData获取失败', response.message)
 
     }
   } catch (err) {
     console.log('操作失败', err)
-    error.value = '操作失败，请稍后重试'
+    // error.value = '操作失败，请稍后重试'
   }
 }
+// const handleCancelLiked = async () => {
+//   console.log('进行取消点赞')
+//   if (!userinfo || !userinfo.isLoggedIn) {
+//     error.value = '请先登录'
+//     return
+//   }
+
+//   try {
+//     const response = await articleCancelLiked(props.id)
+//     if (response.code === 200) {
+//       console.log('取消点赞成功')
+//       isLiked.value = false
+//     } else {
+//       console.log('取消点赞失败', response.message)
+
+//     }
+//   } catch (err) {
+//     console.log('取消点赞失败', err)
+//     // error.value = '操作失败，请稍后重试'
+//   }
+// }
 
 const renderedContent = computed(() => {
   if (!formattedArticle.value?.content) return ''
@@ -76,9 +150,9 @@ const formattedArticle = computed(() => {
     statusText: articleDetail.value.status === 1 ? '已发布' : '草稿',
     isTopText: articleDetail.value.isTop === 1 ? '置顶' : '普通',
     tagList: articleDetail.value.tagNames || [],
-    viewCountFormatted: articleDetail.value.viewCount.toLocaleString(),
-    likeCountFormatted: articleDetail.value.likeCount.toLocaleString(),
-    commentCountFormatted: articleDetail.value.commentCount?.toLocaleString()
+    // viewCountFormatted: articleDetail.value.viewCount.toLocaleString(),
+    // likeCountFormatted: articleDetail.value.likeCount.toLocaleString(),
+    // commentCountFormatted: articleDetail.value.commentCount?.toLocaleString()
   }
 })
 
@@ -99,23 +173,22 @@ onMounted(async () => {
       console.log('获取文章详情成功', response.data)
       articleDetail.value = response.data
       error.value = null
+      // viewCount.value = response.data?.viewCount || 0
+      // likeCount.value = response.data?.likeCount || 0
+      // commentCount.value = response.data?.commentCount || 0
 
-      if (userinfo && userinfo.isLoggedIn) {
+      if (userinfo.isTokenValid()) {
         console.log('已登录，检查是否已点赞')
-        const response = await articleIsLiked({
-          userId: userinfo.user.id,
-          articleId: articleId
-        })
+        const response = await articleIsLiked(articleId)
         if (response.code === 200) {
-          console.log('已点赞')
-          isLiked.value = true
+          isLiked.value = response.data
+          console.log('查询点赞状态成功:', response.data)
         } else {
-          console.log('未点赞')
+          console.log('查询点赞状态失败:', response)
           isLiked.value = false
         }
       }
-
-
+      handleDynamicData()
 
     } else {
       console.error('获取文章详情失败', response.message)
@@ -188,13 +261,13 @@ onMounted(async () => {
 
               <div class="article-stats">
                 <span class="stat-item">
-                  👁️ {{ formattedArticle.viewCountFormatted }} 浏览
+                  👁️ {{ viewCount }} 浏览
                 </span>
                 <span class="stat-item">
-                  👍 {{ formattedArticle.likeCountFormatted }} 点赞
+                  👍 {{ likeCount }} 点赞
                 </span>
                 <span class="stat-item">
-                  💬 {{ formattedArticle.commentCountFormatted }} 评论
+                  💬 {{ commentCount }} 评论
                 </span>
               </div>
             </div>
@@ -252,15 +325,15 @@ onMounted(async () => {
           <h3>📈 数据统计</h3>
           <div class="stats-grid">
             <div class="stat-box">
-              <div class="stat-number">{{ formattedArticle.viewCountFormatted }}</div>
+              <div class="stat-number">{{ viewCount }}</div>
               <div class="stat-label">浏览量</div>
             </div>
             <div class="stat-box">
-              <div class="stat-number">{{ formattedArticle.likeCountFormatted }}</div>
+              <div class="stat-number">{{ likeCount }}</div>
               <div class="stat-label">点赞数</div>
             </div>
             <div class="stat-box">
-              <div class="stat-number">{{ formattedArticle.commentCountFormatted }}</div>
+              <div class="stat-number">{{ commentCount }}</div>
               <div class="stat-label">评论数</div>
             </div>
           </div>
@@ -290,7 +363,7 @@ onMounted(async () => {
           <button :class="['action-btn', 'like-btn', { liked: isLiked }]" @click="handleLike">
             <span class="like-icon">{{ isLiked ? '❤️' : '👍' }}</span>
             <span class="like-text">{{ isLiked ? '已点赞' : '点赞' }}</span>
-            <span class="like-count">({{ formattedArticle.likeCount }})</span>
+            <span class="like-count">({{ likeCount }})</span>
           </button>
           <button class="action-btn share-btn">
             share 分享

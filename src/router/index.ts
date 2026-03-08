@@ -96,11 +96,21 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const token = localStorage.getItem('token')
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
 
-  if (requiresAuth && !token) {
+  if (requiresAuth && token) {
+    // 检查token是否过期
+    const { useUserInfoStore } = await import('@/stores/userinfo')
+    const userinfo = useUserInfoStore()
+    console.log('router.beforeEach:检查token是否过期')
+    if (!userinfo.isTokenValid()) {
+      next({ name: 'login', query: { redirect: to.fullPath } })
+    } else {
+      next()
+    }
+  } if (requiresAuth && !token) {
     // 需要登录但未登录，跳转到登录页
 
     next({ name: 'login', query: { redirect: to.fullPath } })

@@ -2,13 +2,13 @@
 import apiClient from "../index"
 import type { ApiResponse } from "./type"
 import constants from "../../utils/constants"
-import type { LoginParams, User,RegisterParams } from "./type"
+import type { LoginParams, User,RegisterParams,TokenInfo } from "./type"
 /**
  * 用户登录
  * @param data 登录数据
  * @returns 登录结果和token
  */
-export const login = async (data: LoginParams): Promise<ApiResponse<{ token: string; user: User }>> => {
+export const login = async (data: LoginParams): Promise<ApiResponse<{ token: string; user: User,expiration: number }>> => {
   return apiClient.post(constants.auth_login_url, data)
 }
 
@@ -27,4 +27,13 @@ export const register = async (data: RegisterParams): Promise<ApiResponse<User>>
  */
 export const getUserInfo = (): Promise<ApiResponse<User>> => {
   return api.get('/auth/userinfo')
+}
+
+/**
+ * 刷新token
+ * @param data 登录数据
+ * @returns 登录结果和token
+ */
+export const refreshToken = async (): Promise<ApiResponse<TokenInfo>> => {
+  return apiClient.get(constants.auth_refresh_token_url)
 }

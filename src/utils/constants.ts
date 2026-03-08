@@ -15,9 +15,17 @@ export default class constants {
 
     static article_hot_url: string = '/article/hot'
 
-    static article_like_url: string = '/article/like'
+    static article_like_url: string = '/article/like/'
 
-    static article_isLiked_url: string = '/article/isLiked'
+    static article_cancel_like_url: string = '/article/cancelLike/'
+
+    static article_isLiked_url: string = '/article/isLiked/'
+
+    static article_toggle_like_url: string = '/article/toggleLike'
+
+    static article_view_count_url: string = '/article/viewCount/'
+
+    static article_dynamic_data_url: string = '/article/dynamicData/'
 
     static category_list_url: string = '/category/all/'
 
@@ -26,7 +34,8 @@ export default class constants {
     static tag_delete_url: string = '/tag/delete/'
     static tag_update_url: string = '/tag/update/'
 
-    static auth_login_url: string = '/auth/login/'
+    static auth_login_url: string = '/auth/login'
+    static auth_refresh_token_url:string = '/auth/refreshToken'
     static auth_register_url: string = '/user/register'
     static user_info_url: string = '/user/info/'
     static user_update_url: string = '/user/update/'

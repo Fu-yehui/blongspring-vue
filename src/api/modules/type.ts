@@ -23,15 +23,7 @@ export interface ArticleHotParams {
     rank: string
     topN: number
 }
-export interface ArticleLikeParams {
-    articleId: number
-    userId: number
-    isLiked: boolean
-}
-export interface ArticleIsLikedParams {
-    articleId: number
-    userId: number
-}
+
 export interface ArticleHotParams {
     rank: string
     topN: number
@@ -97,6 +89,22 @@ export interface ArticleDetail {
 
 }
 
+export interface ToggleLikeParams {
+    articleId: number
+    isLiked: boolean
+}
+export interface ToggleLikeResponse {
+    articleId: number
+    isLiked: boolean
+    likeCount: number
+}
+
+export interface DynamicData {
+    viewCount: number
+    likeCount: number
+    commentCount: number
+}
+
 export interface LoginParams {
   identifier: string
   password: string
@@ -114,4 +122,8 @@ export interface User {
   username: string
   email: string
   avatar: string
+}
+export interface TokenInfo {
+    token: string
+    expiration: number
 }

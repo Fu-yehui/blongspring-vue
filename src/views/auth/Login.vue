@@ -34,9 +34,13 @@ const handleLogin = async () => {
          console.log('登入成功：', response.data)
          // 保存用户信息，Token
          // localStorage.setItem('user', JSON.stringify(response.data.user))
-         userInfo.user = response.data.user
-         userInfo.isLoggedIn = true
-         localStorage.setItem('token', response.data.token)
+         // userInfo.user = response.data.user
+         // userInfo.isLoggedIn = true
+         // userInfo.token = response.data.token
+         // userInfo.expiration = response.data.expiration
+         userInfo.setLoginInfo(response.data.user, response.data.token, response.data.expiration)
+         // console.log('expiresAt:',userInfo.expiresAt)
+         // localStorage.setItem('token', response.data.token)
          const redirect = localStorage.getItem('redirect')
          isSuccess.value=true
          setTimeout(()=>{
