@@ -89,7 +89,7 @@ const refresh = async () => {
     refreshPromise = (async () => {
       try {
         const response = await refreshToken()
-        if (response.code === 200) {
+        if (response.code === 200 && response.data) {
           console.log('token refresh success', response)
           userinfo.setTokenAndExpiration(response.data.token, response.data.expiration)
           const newToken = response.data.token

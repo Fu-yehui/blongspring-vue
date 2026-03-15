@@ -1,5 +1,5 @@
 import apiClient from "../index"
-import type { ApiResponse, ArticleQueryParams, ArticlePreview,DynamicData,ToggleLikeParams,ToggleLikeResponse, ArticleDetail, ArticlePublishParams, ListDto,ArticleHotParams, ArticleEditParams } from "./type"
+import type { ApiResponse, ArticleQueryParams, ArticlePreview,DynamicData,ToggleCollectResponse,ToggleCollectParams,ToggleLikeParams,ToggleLikeResponse, ArticleDetail, ArticlePublishParams, ListDto,ArticleHotParams, ArticleEditParams } from "./type"
 import type { AxiosResponse } from "axios"
 import constants from "../../utils/constants"
 
@@ -7,7 +7,7 @@ import constants from "../../utils/constants"
 export const getPreviewArticleList = async (params: ArticleQueryParams): Promise<ApiResponse<ListDto<ArticlePreview>>> => {
     try {
         // 由于响应拦截器已经返回了 response.data，这里直接返回结果
-        const response = await apiClient.post(constants.article_list_url, JSON.stringify(params))
+        const response = await apiClient.get(constants.article_list_url, {params})
         return response
     } catch (error) {
         console.log('请求文章列表失败: ', error)
@@ -48,12 +48,23 @@ export const articleCancelLiked = async (params: string):Promise<ApiResponse<num
     const response = await apiClient.delete(constants.article_cancel_like_url+params)
     return response
 }
-export const articleIsLiked = async (params: string): Promise<ApiResponse<boolean>> => {
-    const response = await apiClient.get(constants.article_isLiked_url+params)
+export const articleIsLiked = async (articleId: string | number): Promise<ApiResponse<boolean>> => {
+    const url = constants.buildUrl(constants.article_isLiked_url, { articleId })
+    const response = await apiClient.get(url)
     return response
 }
 export const toggleLike = async (params: ToggleLikeParams): Promise<ApiResponse<ToggleLikeResponse>> => {
     const response = await apiClient.post(constants.article_toggle_like_url,JSON.stringify(params))
+    return response
+}
+
+export const articleIsCollected = async (articleId: string | number): Promise<ApiResponse<boolean>> => {
+    const url = constants.buildUrl(constants.article_isCollected_url, { articleId })
+    const response = await apiClient.get(url)
+    return response
+}
+export const toggleCollect = async (params: ToggleCollectParams): Promise<ApiResponse<ToggleCollectResponse>> => {
+    const response = await apiClient.post(constants.article_toggle_collect_url,JSON.stringify(params))
     return response
 }
 

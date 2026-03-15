@@ -1,12 +1,13 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
+import type { User } from '@/api/modules/type'
 
 export const useUserInfoStore = defineStore('userinfo', () => {
   const isLoggedIn = ref(false)
-  const user = ref(null)
-  const token = ref(null)
-  const expiration = ref(null)
-  const expiresAt = ref(null) // 直接存储过期时间戳
+  const user = ref<User | null>(null)
+  const token = ref<string | null>(null)
+  const expiration = ref<number | null>(null)
+  const expiresAt = ref<number | null>(null) // 直接存储过期时间戳
 
   function setTokenAndExpiration(tokenValue: string, expirationValue: number) {
     token.value = tokenValue
@@ -57,7 +58,6 @@ export const useUserInfoStore = defineStore('userinfo', () => {
   {
     persist: {
       key: 'user-store',      // 自定义 localStorage 的 key
-      storage: localStorage,  // 存储方式
-      paths: ['user']     // 只持久化 userInfo，token 已单独管理
+      storage: localStorage  // 存储方式
     }
   })

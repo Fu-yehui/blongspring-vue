@@ -30,5 +30,5 @@ export const getCategoryList = async (): Promise<ApiResponse<Category[]>> => {
  * @returns 分类详情
  */
 export const getCategoryDetail = (id: number): Promise<ApiResponse<Category>> => {
-  return api.get(`/categories/${id}`)
+  return apiClient.get(`/categories/${id}`)
 }

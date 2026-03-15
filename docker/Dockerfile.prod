@@ -1,0 +1,6 @@
+# 生产环境 Dockerfile - 直接使用已构建的 dist
+FROM nginx:alpine
+COPY dist /usr/share/nginx/html
+COPY docker/nginx.conf /etc/nginx/nginx.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

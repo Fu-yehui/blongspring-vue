@@ -8,16 +8,12 @@ export interface ListDto<T = any> {
     total: number
 }
 export interface ArticleQueryParams {
-    keyword: string
-    categoryId: number
-    tagIds: number[]
-    pageNum: number
-    pageSize: number
-    sortByDate: boolean
-    sortByViews: boolean
-    sortByLikes: boolean
-    sortByComments: boolean
-    sortByDesc: boolean
+    keyword?: string
+    categoryId?: number | null
+    tagIds?: number[]
+    sort?: 'relevance' | 'time' | 'hot'
+    pageNum?: number
+    pageSize?: number
 }
 export interface ArticleHotParams {
     rank: string
@@ -61,10 +57,14 @@ export interface ArticlePreview {
     viewCount: number
     likeCount: number
     commentCount: number
+    collectCount?: number
     status: number
     isTop: number
     createdTime: string
     updatedTime: string
+    // 搜索高亮字段（仅搜索接口返回）
+    titleHighlight?: string
+    summaryHighlight?: string
 }
 
 export interface ArticleDetail {
@@ -98,7 +98,15 @@ export interface ToggleLikeResponse {
     isLiked: boolean
     likeCount: number
 }
-
+export interface ToggleCollectParams {
+    articleId: number
+    isCollected: boolean
+}
+export interface ToggleCollectResponse {
+    articleId: number
+    isCollected: boolean
+    collectCount: number
+}
 export interface DynamicData {
     viewCount: number
     likeCount: number
@@ -126,4 +134,77 @@ export interface User {
 export interface TokenInfo {
     token: string
     expiration: number
+}
+
+// ========== 评论相关类型 ==========
+
+export interface Comment {
+    id: number
+    content: string
+    userId: number
+    username: string
+    userAvatar: string
+    articleId: number
+    parentId: number | null
+    replyToUserId: number | null
+    replyToUsername: string | null
+    createdTime: string
+    rootId: number
+    likeCount: number
+    isLiked: boolean
+    replyCount: number
+    childrens?: Comment[]
+}
+
+export interface CommentQueryParams {
+    id: number
+    pageNum: number
+    pageSize: number
+    sortByLikeCount?: boolean
+    sortByCreatedTime?: boolean
+    sortByAsc?: boolean
+}
+
+export interface CommentCreateParams {
+    articleId: number
+    content: string
+    parentId?: number
+    replyToUserId?: number
+    userId?: number
+    rootId?: number
+}
+
+export interface CommentToggleLikeParams {
+    commentId: number
+    isLiked?: boolean
+}
+
+export interface CommentToggleLikeResponse {
+    commentId: number
+    isLiked: boolean
+    likeCount: number
+}
+
+// ========== ES 搜索相关类型 ==========
+
+// ES 搜索请求参数
+export interface EsSearchParams {
+    keyword?: string
+    categoryId?: number | null
+    tagIds?: number[]
+    sort?: 'relevance' | 'time' | 'hot'
+    pageNum?: number
+    pageSize?: number
+}
+
+// ES 搜索结果
+export interface EsSearchResult {
+    total: number
+    list: ArticlePreview[]
+}
+
+// 搜索历史项
+export interface SearchHistoryItem {
+    keyword: string
+    searchTime: string
 }

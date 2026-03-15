@@ -26,7 +26,7 @@ export const register = async (data: RegisterParams): Promise<ApiResponse<User>>
  * @returns 用户信息
  */
 export const getUserInfo = (): Promise<ApiResponse<User>> => {
-  return api.get('/auth/userinfo')
+  return apiClient.get('/auth/userinfo')
 }
 
 /**

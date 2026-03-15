@@ -114,7 +114,7 @@ const handlePublish = async () => {
   
   const params = {
     title: title.value,
-    content: content.value,
+    contentMd: content.value,
     summary: summary.value,
     coverImage: coverImage.value,
     categoryId: categoryId.value,
@@ -154,7 +154,7 @@ const handleSave = async () => {
   
   const params = {
     title: title.value,
-    content: content.value,
+    contentMd: content.value,
     summary: summary.value,
     coverImage: coverImage.value,
     categoryId: categoryId.value,

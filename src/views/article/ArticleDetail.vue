@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getArticleDetail, articleLike, articleCancelLiked,getDynamicData, articleIsLiked ,getArticleViewCount,toggleLike} from '@/api/modules/article'
+import { getArticleDetail, articleLike, articleCancelLiked, toggleCollect, getDynamicData, articleIsLiked, getArticleViewCount, toggleLike, articleIsCollected } from '@/api/modules/article'
 import type { ArticleDetail } from '@/api/modules/type'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
-import CommentItem from '@/components/business/CommentItem.vue'
 import { marked } from 'marked'
 import { useUserInfoStore } from '@/stores/userinfo'
+import CommentView from '../comment/CommentView.vue'
 
 
 interface Props {
@@ -25,64 +25,58 @@ const userinfo = useUserInfoStore()
 const viewCount = ref(0)
 const commentCount = ref(0)
 const likeCount = ref(0)
+const collectCount = ref(0)
+const isCollected = ref(false)
 const handleLike = async () => {
   console.log('toggle like')
-  if (!userinfo || !userinfo.isLoggedIn ||!userinfo.isTokenValid) {
+  if (!userinfo || !userinfo.isLoggedIn || !userinfo.isTokenValid()) {
     error.value = '请先登录'
     return
   }
   try {
-    const params = {articleId: props.id,isLiked: isLiked.value}
+    const params = { articleId: props.id }
     const response = await toggleLike(params)
-      if (response.code === 200) {
-        console.log('点赞操作成功', response)
-        isLiked.value = response.data?.isLiked
-        likeCount.value = response.data?.likeCount
-      } else if(response.code === 3003 || response.code === 3004){
-        console.log('点赞操作失败', response.message)
-      }else if(response.code === 429){
-          console.log('点赞操作失败', response.message)
-          alert(response.message)
-      }
-       
+    if (response.code === 200) {
+      console.log('点赞操作成功', response)
+      isLiked.value = response.data?.isLiked
+      likeCount.value = response.data?.likeCount
+    } else if (response.code === 3003 || response.code === 3004) {
+      console.log('点赞操作失败', response.message)
+      alert(response.message)
+    } else if (response.code === 429) {
+      console.log('点赞操作失败', response.message)
+      alert(response.message)
+    }
   } catch (err) {
     console.log('操作失败', err)
     // error.value = '操作失败，请稍后重试'
   }
 }
-// const handleLike = async () => {
-//   console.log('处理点赞操作')
-//   if (!userinfo || !userinfo.isLoggedIn) {
-//     error.value = '请先登录'
-//     return
-//   }
-//   try {
-//     let response = null
-//     if (isLiked.value) {
-//       response = await articleCancelLiked(props.id)
-//       if (response.code === 200) {
-//         console.log('取消点赞成功', response)
-//         isLiked.value = false
-//         likeCount.value = response.data !== null ? response.data : likeCount.value - 1
-//       } else {
-//         console.log('取消点赞失败', response.message)
+const handleCollect = async () => {
+  console.log('toggle collect')
+  if (!userinfo || !userinfo.isLoggedIn || !userinfo.isTokenValid()) {
+    error.value = '请先登录'
+    return
+  }
+  try {
+    const params = { articleId: props.id }
+    const response = await toggleCollect(params)
+    if (response.code === 200) {
+      console.log('收藏操作成功', response)
+      isCollected.value = response.data?.isCollected
+      collectCount.value = response.data?.collectCount
+    } else if (response.code === 3005 || response.code === 3006) {
+      console.log('收藏操作失败', response.message)
+      alert(response.message)
+    } else if (response.code === 429) {
+      console.log('收藏操作失败', response.message)
+      alert(response.message)
+    }
+  } catch (err) {
+    console.log('操作失败', err)
+  }
+}
 
-//       }
-//     } else {
-//       response = await articleLike(props.id)
-//       if (response.code === 200) {
-//         console.log('点赞成功', response)
-//         isLiked.value = true
-//         likeCount.value = response.data !== null ? response.data : likeCount.value + 1
-//       } else {
-//         console.log('点赞失败', response.message)
-//       }
-//     }
-//   } catch (err) {
-//     console.log('操作失败', err)
-//     // error.value = '操作失败，请稍后重试'
-//   }
-// }
 const handleDynamicData = async () => {
   console.log('获取浏览量/点赞数/评论数')
   try {
@@ -92,6 +86,7 @@ const handleDynamicData = async () => {
       viewCount.value = response.data.viewCount
       likeCount.value = response.data.likeCount
       commentCount.value = response.data.commentCount
+      collectCount.value = response.data.collectCount
     } else {
       console.log('DynamicData获取失败', response.message)
 
@@ -101,27 +96,7 @@ const handleDynamicData = async () => {
     // error.value = '操作失败，请稍后重试'
   }
 }
-// const handleCancelLiked = async () => {
-//   console.log('进行取消点赞')
-//   if (!userinfo || !userinfo.isLoggedIn) {
-//     error.value = '请先登录'
-//     return
-//   }
 
-//   try {
-//     const response = await articleCancelLiked(props.id)
-//     if (response.code === 200) {
-//       console.log('取消点赞成功')
-//       isLiked.value = false
-//     } else {
-//       console.log('取消点赞失败', response.message)
-
-//     }
-//   } catch (err) {
-//     console.log('取消点赞失败', err)
-//     // error.value = '操作失败，请稍后重试'
-//   }
-// }
 
 const renderedContent = computed(() => {
   if (!formattedArticle.value?.content) return ''
@@ -173,21 +148,9 @@ onMounted(async () => {
       console.log('获取文章详情成功', response.data)
       articleDetail.value = response.data
       error.value = null
-      // viewCount.value = response.data?.viewCount || 0
-      // likeCount.value = response.data?.likeCount || 0
-      // commentCount.value = response.data?.commentCount || 0
 
-      if (userinfo.isTokenValid()) {
-        console.log('已登录，检查是否已点赞')
-        const response = await articleIsLiked(articleId)
-        if (response.code === 200) {
-          isLiked.value = response.data
-          console.log('查询点赞状态成功:', response.data)
-        } else {
-          console.log('查询点赞状态失败:', response)
-          isLiked.value = false
-        }
-      }
+      hanldeLikeStatus()
+      hanldeCollectStatus()
       handleDynamicData()
 
     } else {
@@ -208,6 +171,33 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+const hanldeLikeStatus = async () => { 
+   if (userinfo.isTokenValid()) {
+        console.log('已登录，检查是否已点赞')
+        const response = await articleIsLiked(props.id)
+        if (response.code === 200) {
+          isLiked.value = response.data
+          console.log('查询点赞状态成功:', response.data)
+        } else {
+          console.log('查询点赞状态失败:', response)
+          isLiked.value = false
+        }
+      }
+}
+const hanldeCollectStatus = async () => { 
+   if (userinfo.isTokenValid()) {
+        console.log('已登录，检查是否已收藏')
+        const response = await articleIsCollected(props.id)
+        if (response.code === 200) {
+          isCollected.value = response.data
+          console.log('查询收藏状态成功:', response.data)
+        } else {
+          console.log('查询收藏状态失败:', response)
+          isLiked.value = false
+        }
+      }
+}
 </script>
 
 <template>
@@ -269,6 +259,9 @@ onMounted(async () => {
                 <span class="stat-item">
                   💬 {{ commentCount }} 评论
                 </span>
+                <span class="stat-item">
+                  ⭐ {{ collectCount }} 收藏
+                </span>
               </div>
             </div>
           </div>
@@ -291,7 +284,7 @@ onMounted(async () => {
       <article class="article-content">
         <h2>📄 正文内容</h2>
         <div class="content-body">
-          <div class="content-body markdown-preview" v-html="renderedContent"></div>
+          <div class="content-body markdown-preview" v-html="formattedArticle.contentHtml"></div>
         </div>
       </article>
 
@@ -336,25 +329,17 @@ onMounted(async () => {
               <div class="stat-number">{{ commentCount }}</div>
               <div class="stat-label">评论数</div>
             </div>
+            <div class="stat-box">
+              <div class="stat-number">{{ collectCount }}</div>
+              <div class="stat-label">收藏数</div>
+            </div>
           </div>
         </div>
       </aside>
 
       <!-- 评论区域 -->
       <section class="comments-section">
-        <h2>💬 评论区</h2>
-        <div class="comments-container">
-          <CommentItem v-for="comment in 5" :key="comment" :comment="{
-            id: comment,
-            content: `这是第${comment}条评论内容示例`,
-            username: `用户${comment}`,
-            avatar: '',
-            createdTime: new Date().toISOString()
-          }" />
-          <div v-if="5 === 0" class="no-comments">
-            <p>暂无评论，快来抢沙发吧！</p>
-          </div>
-        </div>
+        <CommentView :articleId="props.id" />
       </section>
 
       <!-- 底部操作栏 -->
@@ -368,8 +353,10 @@ onMounted(async () => {
           <button class="action-btn share-btn">
             share 分享
           </button>
-          <button class="action-btn collect-btn">
-            ⭐ 收藏
+          <button :class="['action-btn', 'collect-btn', { liked: isCollected }]" @click="handleCollect">
+            <span class="collect-icon">{{ isCollected ? '⭐' : '🔖' }}</span>
+            <span class="collect-text">{{ isCollected ? '已收藏' : '收藏' }}</span>
+            <span class="collect-count">({{ collectCount }})</span>
           </button>
         </div>
 
