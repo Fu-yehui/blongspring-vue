@@ -109,7 +109,7 @@ const handleReply = () => {
 .comment-item {
     display: flex;
     gap: 12px;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s ease;
 }
 
 .comment-avatar {
@@ -136,29 +136,29 @@ const handleReply = () => {
 
 .comment-username {
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .comment-reply-to {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    color: #86909c;
+    color: var(--text-secondary);
     font-size: 13px;
 }
 
 .reply-name {
-    color: #1890ff;
+    color: var(--zhihu-blue);
 }
 
 .comment-time {
-    color: #86909c;
+    color: var(--text-secondary);
     font-size: 12px;
     margin-left: auto;
 }
 
 .comment-text {
-    color: #333;
+    color: var(--text-primary);
     line-height: 1.7;
     word-break: break-word;
 }
@@ -175,47 +175,47 @@ const handleReply = () => {
     border: none;
     cursor: pointer;
     padding: 4px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-small);
     font-size: 13px;
-    color: #86909c;
-    transition: all 0.2s;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     gap: 4px;
 }
 
 .comment-action-btn:hover {
-    background-color: #f2f3f5;
-    color: #1890ff;
+    background-color: var(--bg-page);
+    color: var(--zhihu-blue);
 }
 
 .like-btn.liked {
-    color: #f53f3f;
+    color: #ff4d4f;
 }
 
 .like-btn.liked:hover {
-    background-color: #ffece8;
+    background-color: #fff2f0;
 }
 
 /* ========== 根评论样式 ========== */
 .root-comment {
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-    border: 1px solid #e5e6eb;
+    background-color: var(--bg-card);
+    padding: 16px;
+    border-radius: var(--radius-medium);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
 }
 
 .root-comment:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    border-color: #d4d6da;
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-normal);
 }
 
 .root-comment .comment-avatar img {
-    width: 44px;
-    height: 44px;
-    border: 2px solid #e5e6eb;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-light);
 }
 
 .root-comment .comment-username {
@@ -229,7 +229,7 @@ const handleReply = () => {
 
 .root-comment .comment-footer {
     padding-top: 10px;
-    border-top: 1px solid #f2f3f5;
+    border-top: 1px solid var(--border-light);
 }
 
 .root-comment .comment-action-btn .icon {
@@ -242,22 +242,22 @@ const handleReply = () => {
 
 /* ========== 子评论样式 ========== */
 .child-comment {
-    background-color: #f7f8fa;
-    padding: 12px 14px;
-    border-radius: 8px;
+    background-color: var(--bg-page);
+    padding: 12px;
+    border-radius: var(--radius-small);
     margin: 10px 0;
-    margin-left: 52px;
-    border-left: 3px solid #1890ff;
+    margin-left: 48px;
+    border-left: 2px solid var(--zhihu-blue);
 }
 
 .child-comment:hover {
-    background-color: #f2f3f5;
+    background-color: var(--bg-hover);
 }
 
 .child-comment .comment-avatar img {
     width: 32px;
     height: 32px;
-    border: 1px solid #d4d6da;
+    border: 1px solid var(--border-normal);
 }
 
 .child-comment .comment-header {
@@ -267,7 +267,7 @@ const handleReply = () => {
 
 .child-comment .comment-username {
     font-size: 14px;
-    color: #4e5969;
+    color: var(--text-secondary);
 }
 
 .child-comment .comment-reply-to {
@@ -280,7 +280,7 @@ const handleReply = () => {
 
 .child-comment .comment-text {
     font-size: 13px;
-    color: #4e5969;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 

@@ -80,76 +80,65 @@ onUnmounted(() => {
 <style scoped>
 .back-to-top {
   position: fixed;
-  right: 30px;
-  bottom: 50px;
-  width: 50px;
-  height: 50px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  right: 24px;
+  bottom: 24px;
+  width: 40px;
+  height: 40px;
+  background: var(--bg-card);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
   z-index: 1000;
-  color: white;
+  color: var(--text-secondary);
 }
 
 .back-to-top:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  background: var(--zhihu-blue);
+  color: white;
+  border-color: var(--zhihu-blue);
+  box-shadow: 0 4px 12px rgba(0, 132, 255, 0.2);
 }
 
 .back-to-top:active {
-  transform: translateY(-2px);
+  transform: scale(0.95);
 }
 
 .back-to-top-icon {
-  width: 24px;
-  height: 24px;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-5px);
-  }
-  60% {
-    transform: translateY(-3px);
-  }
+  width: 20px;
+  height: 20px;
 }
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .fade-enter-from {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
 }
 
 .fade-leave-to {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
 }
 
 @media (max-width: 768px) {
   .back-to-top {
-    right: 20px;
-    bottom: 40px;
-    width: 45px;
-    height: 45px;
+    right: 16px;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
   }
-  
+
   .back-to-top-icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 }
 </style>

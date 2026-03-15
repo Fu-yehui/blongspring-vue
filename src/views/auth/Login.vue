@@ -121,24 +121,25 @@ const handleLogin = async () => {
    display: flex;
    align-items: center;
    justify-content: center;
-   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+   background: var(--bg-page);
    padding: 20px;
 }
 
 .login-card {
-   background: white;
-   border-radius: 16px;
-   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+   background: var(--bg-card);
+   border-radius: var(--radius-medium);
+   box-shadow: var(--shadow-card);
+   border: 1px solid var(--border-light);
    padding: 40px;
    width: 100%;
-   max-width: 420px;
-   animation: slideUp 0.5s ease-out;
+   max-width: 400px;
+   animation: slideUp 0.3s ease-out;
 }
 
 @keyframes slideUp {
    from {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(20px);
    }
 
    to {
@@ -149,9 +150,9 @@ const handleLogin = async () => {
 
 .login-title {
    text-align: center;
-   color: #333;
-   font-size: 28px;
-   margin-bottom: 30px;
+   color: var(--text-primary);
+   font-size: 24px;
+   margin-bottom: 32px;
    font-weight: 600;
 }
 
@@ -164,20 +165,21 @@ const handleLogin = async () => {
 }
 
 .error-content h2 {
-   color: #e74c3c;
-   font-size: 22px;
-   margin-bottom: 10px;
+   color: #ff4d4f;
+   font-size: 18px;
+   margin-bottom: 8px;
 }
 
 .error-content p {
-   color: #666;
-   font-size: 14px;
+   color: var(--text-secondary);
+   font-size: 13px;
 }
+
 .success-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 300px;
+    min-height: 200px;
 }
 
 .success-content {
@@ -185,17 +187,26 @@ const handleLogin = async () => {
 }
 
 .success-icon {
-    width: 80px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
     background: #52c41a;
     color: white;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 48px;
-    margin: 0 auto 20px;
+    font-size: 32px;
+    margin: 0 auto 16px;
     animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
 }
 
 .login-form {
@@ -207,64 +218,60 @@ const handleLogin = async () => {
 .form-group {
    display: flex;
    flex-direction: column;
-   gap: 8px;
+   gap: 6px;
 }
 
 .form-input {
    width: 100%;
-   padding: 14px 18px;
-   border: 2px solid #e1e1e1;
-   border-radius: 10px;
-   font-size: 15px;
-   transition: all 0.3s ease;
+   padding: 12px 14px;
+   border: 1px solid var(--border-normal);
+   border-radius: var(--radius-small);
+   font-size: 14px;
+   transition: all 0.2s ease;
    outline: none;
    box-sizing: border-box;
+   color: var(--text-primary);
 }
 
 .form-input:focus {
-   border-color: #667eea;
-   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+   border-color: var(--zhihu-blue);
+   box-shadow: 0 0 0 2px var(--zhihu-blue-light);
 }
 
 .form-input.input-error {
-   border-color: #e74c3c;
+   border-color: #ff4d4f;
 }
 
 .form-input::placeholder {
-   color: #aaa;
+   color: var(--text-tertiary);
 }
 
 .error-message {
-   color: #e74c3c;
-   font-size: 13px;
+   color: #ff4d4f;
+   font-size: 12px;
    padding-left: 4px;
 }
 
 .login-button {
    width: 100%;
-   padding: 14px;
-   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+   padding: 12px;
+   background: var(--zhihu-blue);
    color: white;
    border: none;
-   border-radius: 10px;
-   font-size: 16px;
-   font-weight: 600;
+   border-radius: var(--radius-small);
+   font-size: 15px;
+   font-weight: 500;
    cursor: pointer;
-   transition: all 0.3s ease;
-   margin-top: 10px;
+   transition: all 0.2s ease;
+   margin-top: 8px;
 }
 
 .login-button:hover:not(:disabled) {
-   transform: translateY(-2px);
-   box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
-}
-
-.login-button:active:not(:disabled) {
-   transform: translateY(0);
+   background: var(--zhihu-blue-hover);
 }
 
 .login-button:disabled {
-   opacity: 0.6;
+   opacity: 0.5;
    cursor: not-allowed;
 }
 </style>

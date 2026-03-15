@@ -248,8 +248,8 @@ onUnmounted(() => {
 
 <style scoped>
 .header {
-    background-color: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -262,7 +262,7 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    height: 56px;
 }
 
 /* Logo 样式 */
@@ -271,14 +271,14 @@ onUnmounted(() => {
 }
 
 .logo-text {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #409eff;
-    transition: color 0.3s ease;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    transition: color 0.2s ease;
 }
 
 .logo-text:hover {
-    color: #66b1ff;
+    color: var(--zhihu-blue);
 }
 
 /* 桌面端导航 */
@@ -289,7 +289,7 @@ onUnmounted(() => {
 .nav-list {
     display: flex;
     list-style: none;
-    gap: 30px;
+    gap: 8px;
     align-items: center;
 }
 
@@ -299,24 +299,25 @@ onUnmounted(() => {
 
 .nav-link {
     text-decoration: none;
-    color: #333;
+    color: var(--text-secondary);
     font-weight: 500;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: var(--radius-small);
+    transition: all 0.2s ease;
     display: block;
+    font-size: 0.95rem;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    background-color: #409eff;
-    color: white;
+    background-color: var(--bg-hover);
+    color: var(--zhihu-blue);
 }
 
 /* 用户菜单样式 */
 .user-menu-item {
     position: relative;
-    margin-left: 20px;
+    margin-left: 8px;
 }
 
 .user-avatar-wrapper {
@@ -327,46 +328,47 @@ onUnmounted(() => {
 }
 
 .user-avatar {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #e1e1e1;
-    transition: border-color 0.3s ease;
+    border: 1px solid var(--border-light);
+    transition: border-color 0.2s ease;
 }
 
 .user-avatar:hover {
-    border-color: #409eff;
+    border-color: var(--zhihu-blue);
 }
 
 .user-avatar-placeholder {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--zhihu-blue);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
-    border: 2px solid #e1e1e1;
-    transition: border-color 0.3s ease;
+    border: 1px solid var(--border-light);
+    transition: border-color 0.2s ease;
 }
 
 .user-avatar-placeholder:hover {
-    border-color: #409eff;
+    border-color: var(--zhihu-blue);
 }
 
 /* 用户下拉菜单 */
 .user-dropdown {
     position: absolute;
-    top: calc(100% + 15px);
+    top: calc(100% + 8px);
     right: 0;
-    width: 320px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 300px;
+    background: var(--bg-card);
+    border-radius: var(--radius-medium);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--border-light);
     z-index: 1000;
     animation: dropdownSlide 0.2s ease-out;
     overflow: hidden;
@@ -375,7 +377,7 @@ onUnmounted(() => {
 @keyframes dropdownSlide {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-8px);
     }
 
     to {
@@ -386,77 +388,78 @@ onUnmounted(() => {
 
 .dropdown-arrow {
     position: absolute;
-    top: -8px;
+    top: -6px;
     right: 20px;
     width: 0;
     height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid white;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid var(--bg-card);
 }
 
 .dropdown-header {
     display: flex;
     align-items: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    padding: 16px;
+    background: var(--bg-hover);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .dropdown-avatar {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--border-light);
 }
 
 .dropdown-avatar-placeholder {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--zhihu-blue);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 600;
-    border: 3px solid rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--border-light);
 }
 
 .dropdown-user-info {
-    margin-left: 15px;
+    margin-left: 12px;
 }
 
 .dropdown-username {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
-    margin: 0 0 5px 0;
+    color: var(--text-primary);
+    margin: 0 0 4px 0;
 }
 
 .dropdown-email {
-    font-size: 13px;
-    opacity: 0.9;
+    font-size: 12px;
+    color: var(--text-tertiary);
     margin: 0;
 }
 
 .dropdown-divider {
     height: 1px;
-    background: #e1e1e1;
+    background: var(--border-light);
     margin: 0;
 }
 
 .dropdown-details {
-    padding: 15px 20px;
-    background: #f8f9fa;
+    padding: 12px 16px;
+    background: var(--bg-card);
 }
 
 .detail-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .detail-item:last-child {
@@ -464,75 +467,78 @@ onUnmounted(() => {
 }
 
 .detail-label {
-    font-size: 13px;
-    color: #666;
+    font-size: 12px;
+    color: var(--text-tertiary);
     font-weight: 500;
 }
 
 .detail-value {
-    font-size: 13px;
-    color: #333;
+    font-size: 12px;
+    color: var(--text-secondary);
 }
 
 .role-badge {
     display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
     font-weight: 500;
 }
 
 .role-badge.admin {
-    background: #ffe6e6;
-    color: #ff4d4f;
+    background: var(--zhihu-blue-light);
+    color: var(--zhihu-blue);
 }
 
 .role-badge.user {
-    background: #e6f7ff;
-    color: #1890ff;
+    background: var(--zhihu-blue-light);
+    color: var(--zhihu-blue);
 }
 
 .dropdown-actions {
-    padding: 15px 20px;
+    padding: 8px 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    background: var(--bg-hover);
 }
 
 .action-btn {
     display: flex;
     align-items: center;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-small);
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     text-decoration: none;
+    background: var(--bg-card);
 }
 
 .btn-icon {
-    margin-right: 10px;
-    font-size: 16px;
+    margin-right: 8px;
+    font-size: 14px;
 }
 
 .profile-btn {
-    background: #f5f5f5;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .profile-btn:hover {
-    background: #e6e6e6;
+    border-color: var(--zhihu-blue);
+    color: var(--zhihu-blue);
 }
 
 .logout-btn {
-    background: #fff2f0;
     color: #ff4d4f;
+    border-color: #ffa4a4;
 }
 
 .logout-btn:hover {
-    background: #ffccc7;
+    background: #fff1f0;
+    border-color: #ff4d4f;
 }
 
 /* 移动端菜单按钮 */
@@ -542,9 +548,9 @@ onUnmounted(() => {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 5px;
-    width: 30px;
-    height: 30px;
+    padding: 4px;
+    width: 32px;
+    height: 32px;
     justify-content: space-around;
 }
 
@@ -552,8 +558,8 @@ onUnmounted(() => {
     display: block;
     width: 100%;
     height: 2px;
-    background-color: #333;
-    transition: all 0.3s ease;
+    background-color: var(--text-primary);
+    transition: all 0.2s ease;
     border-radius: 2px;
 }
 
@@ -575,12 +581,13 @@ onUnmounted(() => {
     top: 100%;
     left: 0;
     right: 0;
-    background-color: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     transform: translateY(-100%);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .mobile-nav.open {
@@ -591,12 +598,12 @@ onUnmounted(() => {
 
 .mobile-nav-list {
     list-style: none;
-    padding: 20px 0;
+    padding: 12px 0;
     margin: 0;
 }
 
 .mobile-nav-item {
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-light);
 }
 
 .mobile-nav-item:last-child {
@@ -605,34 +612,34 @@ onUnmounted(() => {
 
 .mobile-nav-link {
     display: block;
-    padding: 15px 20px;
+    padding: 14px 20px;
     text-decoration: none;
-    color: #333;
+    color: var(--text-secondary);
     font-weight: 500;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.2s ease;
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-    background-color: #f5f5f5;
-    color: #409eff;
+    background-color: var(--bg-hover);
+    color: var(--zhihu-blue);
 }
 
 /* 移动端用户信息 */
 .mobile-user-info {
     display: flex;
     align-items: center;
-    padding: 15px 20px;
-    background: #f8f9fa;
-    border-bottom: 1px solid #e1e1e1;
+    padding: 12px 20px;
+    background: var(--bg-hover);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .mobile-user-avatar {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     overflow: hidden;
-    margin-right: 15px;
+    margin-right: 12px;
 }
 
 .mobile-user-avatar img {
@@ -644,25 +651,25 @@ onUnmounted(() => {
 .mobile-avatar-placeholder {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--zhihu-blue);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
 }
 
 .mobile-user-details h4 {
-    margin: 0 0 5px 0;
-    font-size: 15px;
-    color: #333;
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: var(--text-primary);
 }
 
 .mobile-user-details p {
     margin: 0;
-    font-size: 13px;
-    color: #666;
+    font-size: 12px;
+    color: var(--text-tertiary);
 }
 
 /* 响应式设计 */
@@ -680,17 +687,17 @@ onUnmounted(() => {
     }
 
     .container {
-        padding: 0 30px;
+        padding: 0 24px;
     }
 }
 
 @media (min-width: 1024px) {
     .nav-list {
-        gap: 40px;
+        gap: 12px;
     }
 
     .container {
-        padding: 0 40px;
+        padding: 0 32px;
     }
 }
 </style>

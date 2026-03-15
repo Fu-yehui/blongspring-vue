@@ -40,69 +40,67 @@ const props = defineProps({
 <style scoped>
 .article-hot-card {
     width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    border-radius: 12px;
-    border-left: 4px solid transparent;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border-light);
+    transition: all 0.2s ease;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .article-hot-card:hover {
-    transform: translateX(8px);
-    border-left-color: #409eff;
-    box-shadow: 0 8px 24px rgba(64, 158, 255, 0.15);
-    background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+    transform: translateX(4px);
+    border-color: var(--zhihu-blue);
+    background: var(--zhihu-blue-light);
 }
 
 .card-content {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 .card-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #2c3e50;
-    line-height: 1.6;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
     margin: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
 }
 
 .article-hot-card:hover .card-title {
-    color: #409eff;
+    color: var(--zhihu-blue);
 }
 
 .card-stats {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     align-items: center;
 }
 
 .stat-item {
     display: flex;
     align-items: center;
-    gap: 6px;
-    color: #909399;
-    font-size: 13px;
-    transition: color 0.3s ease;
+    gap: 4px;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    transition: color 0.2s ease;
 }
 
 .article-hot-card:hover .stat-item {
-    color: #606266;
+    color: var(--text-secondary);
 }
 
 .stat-icon {
-    width: 16px;
-    height: 16px;
-    opacity: 0.7;
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
 }
 
 .stat-text {

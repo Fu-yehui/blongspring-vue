@@ -61,98 +61,93 @@ const clearSelection = () => {
 
 <style scoped>
 .category-nav {
-    padding: 25px;
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+    padding: 20px;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+    transition: all 0.2s ease;
 }
 
 .category-nav:hover {
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-normal);
 }
 
 .nav-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
-    border-bottom: 2px solid #f0f2f5;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
 }
 
 .category-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #2c3e50;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
     margin: 0;
 }
 
 .title-icon {
-    font-size: 1.5em;
+    font-size: 1.4em;
 }
 
 .clear-btn {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: linear-gradient(135deg, #f5f7fa 0%, #e8eaed 100%);
-    border: 1px solid #e0e0e0;
-    padding: 8px 14px;
-    border-radius: 20px;
-    color: #606266;
+    background: var(--bg-hover);
+    border: 1px solid var(--border-light);
+    padding: 6px 12px;
+    border-radius: var(--radius-small);
+    color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
 }
 
 .clear-btn:hover {
-    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
-    transform: translateY(-2px);
-}
-
-.clear-btn:active {
-    transform: translateY(0);
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--border-normal);
 }
 
 .clear-icon {
-    width: 16px;
-    height: 16px;
-    transition: transform 0.3s ease;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
 }
 
 .clear-btn:hover .clear-icon {
-    transform: rotate(180deg);
+    transform: rotate(90deg);
 }
 
 .clear-text {
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .selected-info {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
-    border-radius: 8px;
-    margin-bottom: 20px;
-    border-left: 4px solid #409eff;
-    animation: slideIn 0.3s ease-out;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--zhihu-blue-light);
+    border-radius: var(--radius-small);
+    margin-bottom: 16px;
+    border-left: 3px solid var(--zhihu-blue);
+    animation: slideIn 0.2s ease-out;
 }
 
 @keyframes slideIn {
     from {
         opacity: 0;
-        transform: translateX(-10px);
+        transform: translateX(-8px);
     }
     to {
         opacity: 1;
@@ -161,46 +156,35 @@ const clearSelection = () => {
 }
 
 .info-label {
-    font-size: 0.9rem;
-    color: #606266;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
     font-weight: 500;
 }
 
 .category-tag {
-    background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
+    background: var(--zhihu-blue);
     color: white;
-    padding: 6px 16px;
-    border-radius: 16px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(64, 158, 255, 0.3);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        box-shadow: 0 2px 8px rgba(64, 158, 255, 0.3);
-    }
-    50% {
-        box-shadow: 0 2px 12px rgba(64, 158, 255, 0.5);
-    }
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
 }
 
 .category-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 .category-item {
     display: flex;
     align-items: center;
     cursor: pointer;
-    padding: 14px 18px;
-    border-radius: 10px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 12px 14px;
+    border-radius: var(--radius-small);
+    transition: all 0.2s ease;
     user-select: none;
-    background-color: #f8f9fa;
+    background-color: var(--bg-hover);
     position: relative;
     overflow: hidden;
 }
@@ -210,49 +194,47 @@ const clearSelection = () => {
     position: absolute;
     left: 0;
     top: 0;
-    width: 4px;
+    width: 3px;
     height: 100%;
     background: transparent;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .category-item:hover::before {
-    background: linear-gradient(180deg, #409eff 0%, #66b1ff 100%);
+    background: var(--zhihu-blue);
 }
 
 .category-item:hover {
-    background-color: #ecf5ff;
-    transform: translateX(8px);
-    box-shadow: 0 4px 12px rgba(64, 158, 255, 0.15);
+    background-color: var(--zhihu-blue-light);
+    transform: translateX(4px);
 }
 
 .category-item.active {
-    background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
+    background: var(--zhihu-blue);
     color: white;
-    box-shadow: 0 4px 15px rgba(64, 158, 255, 0.3);
 }
 
 .category-item.active::before {
-    background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+    background: white;
 }
 
 .category-radio {
     appearance: none;
     -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
-    border: 2px solid #dcdfe6;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-normal);
     border-radius: 50%;
-    margin-right: 14px;
+    margin-right: 12px;
     cursor: pointer;
     position: relative;
     outline: none;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     flex-shrink: 0;
 }
 
 .category-item:hover .category-radio {
-    border-color: #409eff;
+    border-color: var(--zhihu-blue);
 }
 
 .category-item.active .category-radio {
@@ -261,21 +243,8 @@ const clearSelection = () => {
 }
 
 .category-radio:checked {
-    border-color: #409eff;
-    background-color: #409eff;
-    animation: checkBounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-@keyframes checkBounce {
-    0% {
-        transform: scale(0.8);
-    }
-    50% {
-        transform: scale(1.2);
-    }
-    100% {
-        transform: scale(1);
-    }
+    border-color: var(--zhihu-blue);
+    background-color: var(--zhihu-blue);
 }
 
 .category-item.active .category-radio:checked {
@@ -289,26 +258,26 @@ const clearSelection = () => {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background-color: white;
     border-radius: 50%;
 }
 
 .category-item.active .category-radio:checked::after {
-    background-color: #409eff;
+    background-color: var(--zhihu-blue);
 }
 
 .category-name {
-    font-size: 0.95rem;
-    color: #606266;
-    transition: color 0.3s ease;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
     font-weight: 500;
     flex: 1;
 }
 
 .category-item:hover .category-name {
-    color: #409eff;
+    color: var(--zhihu-blue);
 }
 
 .category-item.active .category-name {
@@ -319,11 +288,11 @@ const clearSelection = () => {
 .check-icon {
     color: white;
     font-weight: bold;
-    font-size: 1.1em;
+    font-size: 1em;
     margin-left: auto;
     opacity: 0;
     transform: scale(0.5);
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: all 0.2s ease;
 }
 
 .category-item.active .check-icon {
@@ -333,13 +302,13 @@ const clearSelection = () => {
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
-    transform: scale(0.8);
+    transform: scale(0.9);
 }
 
 /* 响应式设计 */

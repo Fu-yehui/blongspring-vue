@@ -48,82 +48,87 @@ const clearSelection = (() => {
 
 <style scoped>
 .tag-cloud {
-    padding: 25px;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
 }
 
 .tag-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #409eff;
+    border-bottom: 1px solid var(--border-light);
 }
 
 .tag-title {
-    font-size: 1.2rem;
+    font-size: 16px;
     font-weight: 600;
-    color: #2c3e50;
+    color: var(--text-primary);
     margin: 0;
 }
 
 .clear-btn {
     background: none;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border-normal);
     padding: 6px 12px;
-    border-radius: 4px;
-    color: #606266;
+    border-radius: var(--radius-small);
+    color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.85rem;
-    transition: all 0.3s ease;
+    font-size: 12px;
+    transition: all 0.2s ease;
 }
 
 .clear-btn:hover {
-    background-color: #409eff;
+    background-color: var(--zhihu-blue);
     color: white;
-    border-color: #409eff;
+    border-color: var(--zhihu-blue);
 }
 
 .tags-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .tag-item {
     display: inline-flex;
     align-items: center;
     cursor: pointer;
-    padding: 8px 16px;
-    background-color: #f8f9fa;
-    border-radius: 20px;
-    transition: all 0.3s ease;
+    padding: 6px 14px;
+    background-color: var(--bg-page);
+    border-radius: 16px;
+    transition: all 0.2s ease;
     user-select: none;
     position: relative;
     overflow: hidden;
+    border: 1px solid var(--border-light);
 }
 
 .tag-item:hover {
-    background-color: #ecf5ff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
+    background-color: var(--zhihu-blue-light);
+    transform: translateY(-1px);
+    border-color: var(--zhihu-blue);
 }
 
 .tag-item.selected {
-    background-color: #409eff;
+    background-color: var(--zhihu-blue);
     color: white;
+    border-color: var(--zhihu-blue);
 }
 
 .tag-item.hot {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--zhihu-blue);
     color: white;
+    border-color: var(--zhihu-blue);
 }
 
 .tag-item.hot:hover {
-    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    background: var(--zhihu-blue-hover);
+    border-color: var(--zhihu-blue-hover);
 }
 
 .tag-checkbox {
@@ -140,14 +145,14 @@ const clearSelection = (() => {
 }
 
 .tag-name {
-    font-size: 0.9rem;
+    font-size: 13px;
     font-weight: 500;
-    color: #606266;
-    transition: color 0.3s ease;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
 }
 
 .tag-item:hover .tag-name {
-    color: #409eff;
+    color: var(--zhihu-blue);
 }
 
 .tag-item.selected .tag-name {
@@ -159,42 +164,42 @@ const clearSelection = (() => {
 }
 
 .tag-count {
-    font-size: 0.75rem;
-    background-color: #e0e0e0;
+    font-size: 11px;
+    background-color: var(--border-normal);
     padding: 2px 6px;
-    border-radius: 10px;
-    color: #909399;
-    transition: all 0.3s ease;
+    border-radius: 8px;
+    color: var(--text-tertiary);
+    transition: all 0.2s ease;
 }
 
 .tag-item:hover .tag-count {
-    background-color: #409eff;
+    background-color: var(--zhihu-blue);
     color: white;
 }
 
 .tag-item.selected .tag-count {
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.25);
     color: white;
 }
 
 .tag-item.hot .tag-count {
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.25);
     color: white;
 }
 
 .no-tags {
     width: 100%;
     text-align: center;
-    padding: 30px;
-    color: #909399;
-    font-size: 0.95rem;
+    padding: 24px;
+    color: var(--text-tertiary);
+    font-size: 13px;
 }
 
 /* 动画效果 */
 @keyframes popIn {
     from {
         opacity: 0;
-        transform: scale(0.8);
+        transform: scale(0.85);
     }
 
     to {
@@ -204,27 +209,27 @@ const clearSelection = (() => {
 }
 
 .tag-item {
-    animation: popIn 0.3s ease-out;
+    animation: popIn 0.2s ease-out;
 }
 
 .tag-item:nth-child(1) {
-    animation-delay: 0.05s;
+    animation-delay: 0.03s;
 }
 
 .tag-item:nth-child(2) {
-    animation-delay: 0.1s;
+    animation-delay: 0.06s;
 }
 
 .tag-item:nth-child(3) {
-    animation-delay: 0.15s;
+    animation-delay: 0.09s;
 }
 
 .tag-item:nth-child(4) {
-    animation-delay: 0.2s;
+    animation-delay: 0.12s;
 }
 
 .tag-item:nth-child(5) {
-    animation-delay: 0.25s;
+    animation-delay: 0.15s;
 }
 
 /* 响应式设计 */
@@ -232,7 +237,7 @@ const clearSelection = (() => {
     .tag-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+        gap: 8px;
     }
 
     .clear-btn {

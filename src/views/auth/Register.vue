@@ -239,24 +239,25 @@ const handleAvatarChange = (event) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bg-page);
     padding: 20px;
 }
 
 .register-card {
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: var(--bg-card);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
     padding: 40px;
     width: 100%;
     max-width: 480px;
-    animation: slideUp 0.5s ease-out;
+    animation: slideUp 0.3s ease-out;
 }
 
 @keyframes slideUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(20px);
     }
 
     to {
@@ -267,9 +268,9 @@ const handleAvatarChange = (event) => {
 
 .register-title {
     text-align: center;
-    color: #333;
-    font-size: 28px;
-    margin-bottom: 30px;
+    color: var(--text-primary);
+    font-size: 24px;
+    margin-bottom: 32px;
     font-weight: 600;
 }
 
@@ -286,16 +287,16 @@ const handleAvatarChange = (event) => {
 }
 
 .success-icon {
-    width: 80px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
     background: #52c41a;
     color: white;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 48px;
-    margin: 0 auto 20px;
+    font-size: 32px;
+    margin: 0 auto 16px;
     animation: scaleIn 0.3s ease-out;
 }
 
@@ -311,30 +312,30 @@ const handleAvatarChange = (event) => {
 
 .success-content h2 {
     color: #52c41a;
-    font-size: 24px;
-    margin-bottom: 10px;
+    font-size: 20px;
+    margin-bottom: 8px;
 }
 
 .success-content p {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
 .server-error {
     background: #fff2f0;
     border: 1px solid #ffccc7;
-    border-radius: 8px;
-    padding: 12px 16px;
+    border-radius: var(--radius-small);
+    padding: 10px 14px;
     color: #ff4d4f;
-    font-size: 14px;
-    margin-bottom: 20px;
+    font-size: 13px;
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .error-icon {
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .register-form {
@@ -346,13 +347,13 @@ const handleAvatarChange = (event) => {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .form-label {
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .required {
@@ -361,24 +362,25 @@ const handleAvatarChange = (event) => {
 }
 
 .optional {
-    color: #999;
+    color: var(--text-tertiary);
     font-weight: normal;
 }
 
 .form-input {
     width: 100%;
-    padding: 12px 16px;
-    border: 2px solid #e1e1e1;
-    border-radius: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-small);
     font-size: 14px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     outline: none;
     box-sizing: border-box;
+    color: var(--text-primary);
 }
 
 .form-input:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: var(--zhihu-blue);
+    box-shadow: 0 0 0 3px var(--zhihu-blue-light);
 }
 
 .form-input.input-error {
@@ -390,7 +392,7 @@ const handleAvatarChange = (event) => {
 }
 
 .form-input::placeholder {
-    color: #aaa;
+    color: var(--text-tertiary);
 }
 
 .error-message {
@@ -402,29 +404,29 @@ const handleAvatarChange = (event) => {
 .avatar-upload {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
 }
 
 .avatar-preview {
     position: relative;
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
 }
 
 .preview-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid #e1e1e1;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border-light);
 }
 
 .remove-avatar {
     position: absolute;
-    top: -8px;
-    right: -8px;
-    width: 24px;
-    height: 24px;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: #ff4d4f;
     color: white;
@@ -433,8 +435,8 @@ const handleAvatarChange = (event) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    transition: background 0.3s;
+    font-size: 14px;
+    transition: background 0.2s;
 }
 
 .remove-avatar:hover {
@@ -443,63 +445,62 @@ const handleAvatarChange = (event) => {
 
 .upload-btn {
     display: inline-block;
-    padding: 10px 20px;
-    background: #f5f5f5;
-    border: 2px dashed #d9d9d9;
-    border-radius: 8px;
+    padding: 8px 16px;
+    background: var(--bg-hover);
+    border: 1px dashed var(--border-normal);
+    border-radius: var(--radius-small);
     cursor: pointer;
-    transition: all 0.3s;
-    font-size: 14px;
-    color: #666;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text-secondary);
 }
 
 .upload-btn:hover {
-    background: #e6e6e6;
-    border-color: #667eea;
-    color: #667eea;
+    background: var(--bg-hover);
+    border-color: var(--zhihu-blue);
+    color: var(--zhihu-blue);
 }
 
 .upload-hint {
     font-size: 12px;
-    color: #999;
+    color: var(--text-tertiary);
     padding-left: 4px;
 }
 
 .submit-button {
     width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 12px;
+    background: var(--zhihu-blue);
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
+    border-radius: var(--radius-small);
+    font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 10px;
+    transition: all 0.2s ease;
+    margin-top: 8px;
 }
 
 .submit-button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    background: var(--zhihu-blue-hover);
 }
 
 .submit-button:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
 .login-link {
     text-align: center;
     font-size: 14px;
-    color: #666;
+    color: var(--text-secondary);
     margin-top: 10px;
 }
 
 .link {
-    color: #667eea;
+    color: var(--zhihu-blue);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
     margin-left: 4px;
 }
 

@@ -313,16 +313,16 @@ const handleSave = async () => {
 }
 
 .success-icon {
-  width: 80px;
-  height: 80px;
+  width: 60px;
+  height: 60px;
   background: #52c41a;
   color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48px;
-  margin: 0 auto 20px;
+  font-size: 36px;
+  margin: 0 auto 16px;
   animation: scaleIn 0.3s ease-out;
 }
 
@@ -337,37 +337,38 @@ const handleSave = async () => {
 
 .success-content h2 {
   color: #52c41a;
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: 20px;
+  margin-bottom: 8px;
 }
 
 .success-content p {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
 .publish-form {
-  background: white;
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-light);
 }
 
 .global-error {
   background: #fff2f0;
   border: 1px solid #ffccc7;
-  border-radius: 4px;
-  padding: 12px 16px;
+  border-radius: var(--radius-small);
+  padding: 10px 14px;
   color: #ff4d4f;
-  font-size: 14px;
-  margin-bottom: 20px;
+  font-size: 13px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .form-group {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .form-label {
@@ -375,7 +376,7 @@ const handleSave = async () => {
   margin-bottom: 8px;
   font-size: 14px;
   font-weight: 500;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .required {
@@ -386,17 +387,18 @@ const handleSave = async () => {
 .form-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-small);
   font-size: 14px;
-  transition: all 0.3s;
+  transition: all 0.2s;
   outline: none;
   box-sizing: border-box;
+  color: var(--text-primary);
 }
 
 .form-input:focus {
-  border-color: #409eff;
-  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+  border-color: var(--zhihu-blue);
+  box-shadow: 0 0 0 2px var(--zhihu-blue-light);
 }
 
 .form-input.input-error {
@@ -404,7 +406,7 @@ const handleSave = async () => {
 }
 
 .form-input.input-error:focus {
-  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
 }
 
 .form-textarea {
@@ -423,46 +425,47 @@ const handleSave = async () => {
 .form-actions {
   display: flex;
   gap: 12px;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #e8e8e8;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
 }
 
 .btn {
-  padding: 12px 24px;
+  padding: 10px 20px;
   border: none;
-  border-radius: 4px;
-  font-size: 15px;
+  border-radius: var(--radius-small);
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.2s;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn-save {
-  background: #f5f5f5;
-  color: #333;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-normal);
 }
 
 .btn-save:hover:not(:disabled) {
-  background: #e6e6e6;
+  background: var(--bg-hover);
+  border-color: var(--border-normal);
 }
 
 .btn-publish {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--zhihu-blue);
   color: white;
 }
 
 .btn-publish:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  background: var(--zhihu-blue-hover);
 }
 
 /* 响应式设计 */

@@ -116,10 +116,11 @@ const currentYear = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  background-color: #2c3e50;
-  color: #ecf0f1;
-  padding: 60px 0 30px;
-  margin-top: 80px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  padding: 40px 0 24px;
+  margin-top: 60px;
+  border-top: 1px solid var(--border-light);
 }
 
 .container {
@@ -150,22 +151,22 @@ const currentYear = new Date().getFullYear()
 }
 
 .logo-text {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #409eff;
-  transition: color 0.3s ease;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
 }
 
 .logo-text:hover {
-  color: #66b1ff;
+  color: var(--zhihu-blue);
 }
 
 .footer-description {
-  color: #bdc3c7;
-  font-size: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
   line-height: 1.6;
   max-width: 500px;
-  margin: 0 auto 25px;
+  margin: 0 auto 20px;
 }
 
 /* 社交链接 */
@@ -179,18 +180,18 @@ const currentYear = new Date().getFullYear()
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  background-color: #34495e;
+  width: 36px;
+  height: 36px;
+  background-color: var(--bg-hover);
   border-radius: 50%;
-  color: #ecf0f1;
+  color: var(--text-primary);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .social-link:hover {
-  background-color: #409eff;
-  transform: translateY(-2px);
+  background-color: var(--zhihu-blue);
+  color: white;
 }
 
 .social-icon {
@@ -209,20 +210,20 @@ const currentYear = new Date().getFullYear()
 }
 
 .section-title {
-  color: #ffffff;
-  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-size: 1rem;
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   position: relative;
 }
 
 .section-title::after {
   content: '';
   display: block;
-  width: 40px;
+  width: 32px;
   height: 2px;
-  background-color: #409eff;
-  margin: 10px auto 0;
+  background-color: var(--zhihu-blue);
+  margin: 8px auto 0;
 }
 
 .section-links {
@@ -232,37 +233,37 @@ const currentYear = new Date().getFullYear()
 }
 
 .section-links li {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .footer-link {
-  color: #bdc3c7;
+  color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.3s ease;
-  font-size: 0.95rem;
+  transition: color 0.2s ease;
+  font-size: 0.9rem;
 }
 
 .footer-link:hover {
-  color: #409eff;
+  color: var(--zhihu-blue);
 }
 
 /* 页脚底部 */
 .footer-bottom {
-  border-top: 1px solid #34495e;
-  padding-top: 25px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 20px;
 }
 
 .footer-bottom-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
   text-align: center;
 }
 
 .copyright {
-  color: #95a5a6;
-  font-size: 0.9rem;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
   margin: 0;
 }
 
@@ -270,28 +271,28 @@ const currentYear = new Date().getFullYear()
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .beian {
-  color: #95a5a6;
-  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
 }
 
 .bottom-links {
   display: flex;
-  gap: 20px;
+  gap: 16px;
 }
 
 .bottom-link {
-  color: #95a5a6;
+  color: var(--text-tertiary);
   text-decoration: none;
-  font-size: 0.9rem;
-  transition: color 0.3s ease;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
 }
 
 .bottom-link:hover {
-  color: #409eff;
+  color: var(--zhihu-blue);
 }
 
 /* 响应式设计 */
@@ -347,7 +348,7 @@ const currentYear = new Date().getFullYear()
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -356,7 +357,7 @@ const currentYear = new Date().getFullYear()
 }
 
 .footer-section {
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.4s ease-out;
 }
 
 .footer-section:nth-child(2) {
@@ -364,10 +365,10 @@ const currentYear = new Date().getFullYear()
 }
 
 .footer-section:nth-child(3) {
-  animation-delay: 0.2s;
+  animation-delay: 0.15s;
 }
 
 .footer-section:nth-child(4) {
-  animation-delay: 0.3s;
+  animation-delay: 0.2s;
 }
 </style>

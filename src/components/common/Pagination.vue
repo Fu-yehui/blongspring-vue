@@ -232,42 +232,42 @@ watch(() => props.total, () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 20px 0;
+  gap: 16px;
+  padding: 16px 0;
   flex-wrap: wrap;
 }
 
 /* 总数显示 */
 .pagination-total {
-  font-size: 0.9rem;
-  color: #606266;
-  margin-right: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-right: 8px;
 }
 
 .total-number {
   font-weight: 600;
-  color: #409eff;
-  font-size: 1.1rem;
+  color: var(--zhihu-blue);
+  font-size: 1rem;
 }
 
 /* 按钮区域 */
 .pagination-buttons {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
 .pagination-btn {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid #dcdfe6;
-  background-color: #ffffff;
-  color: #606266;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-normal);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-small);
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -275,166 +275,145 @@ watch(() => props.total, () => {
 }
 
 .pagination-btn:hover:not(:disabled) {
-  color: #409eff;
-  border-color: #409eff;
-  background-color: #ecf5ff;
+  color: var(--zhihu-blue);
+  border-color: var(--zhihu-blue);
+  background-color: var(--zhihu-blue-light);
 }
 
 .pagination-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
-  background-color: #f5f7fa;
+  background-color: var(--bg-hover);
 }
 
 .pagination-btn-icon {
   padding: 0;
-  width: 36px;
+  width: 32px;
 }
 
 .pagination-btn-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .pagination-btn-number.active {
-  background-color: #409eff;
+  background-color: var(--zhihu-blue);
   color: white;
-  border-color: #409eff;
+  border-color: var(--zhihu-blue);
 }
 
 .pagination-btn-number.active:hover {
-  background-color: #66b1ff;
-  border-color: #66b1ff;
+  background-color: var(--zhihu-blue);
+  border-color: var(--zhihu-blue);
 }
 
 /* 每页条数选择器 */
 .pagination-size {
-  margin-left: 10px;
+  margin-left: 8px;
 }
 
 .pagination-select {
-  padding: 6px 12px;
-  border: 1px solid #dcdfe6;
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: #606266;
-  font-size: 0.9rem;
+  padding: 6px 10px;
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-small);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
   cursor: pointer;
   outline: none;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .pagination-select:hover {
-  border-color: #409eff;
+  border-color: var(--zhihu-blue);
 }
 
 .pagination-select:focus {
-  border-color: #409eff;
-  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.1);
+  border-color: var(--zhihu-blue);
+  box-shadow: 0 0 0 2px var(--zhihu-blue-light);
 }
 
 /* 快速跳转 */
 .pagination-jumper {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: #606266;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 .pagination-input {
-  width: 60px;
+  width: 50px;
   padding: 6px 8px;
-  border: 1px solid #dcdfe6;
-  border-radius: 6px;
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-small);
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   outline: none;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .pagination-input:focus {
-  border-color: #409eff;
-  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.1);
+  border-color: var(--zhihu-blue);
+  box-shadow: 0 0 0 2px var(--zhihu-blue-light);
 }
 
 .pagination-btn-jump {
   min-width: auto;
-  padding: 6px 16px;
-  background-color: #409eff;
+  padding: 6px 12px;
+  background-color: var(--zhihu-blue);
   color: white;
   border: none;
 }
 
 .pagination-btn-jump:hover {
-  background-color: #66b1ff;
+  background-color: var(--zhihu-blue-hover);
 }
 
 /* 响应式设计 */
 @media (max-width: 768px) {
   .pagination {
-    gap: 15px;
-    padding: 15px 0;
+    gap: 12px;
+    padding: 12px 0;
   }
-  
+
   .pagination-total {
     order: 1;
     width: 100%;
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  
+
   .pagination-buttons {
     order: 2;
     flex-wrap: wrap;
     justify-content: center;
   }
-  
+
   .pagination-size {
     order: 3;
     margin-left: 0;
   }
-  
+
   .pagination-jumper {
     order: 4;
     width: 100%;
     justify-content: center;
   }
-  
+
   .pagination-btn {
-    min-width: 32px;
-    height: 32px;
-    font-size: 0.85rem;
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
   }
-  
+
   .pagination-btn-icon {
-    width: 32px;
+    width: 28px;
   }
-  
+
   .pagination-btn-icon svg {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
   }
-}
-
-/* 动画效果 */
-@keyframes buttonPop {
-  0% {
-    transform: scale(0.9);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.pagination-btn {
-  animation: buttonPop 0.2s ease-out;
-}
-
-.pagination-btn-number {
-  animation-delay: calc(var(--btn-index, 0) * 0.05s);
 }
 </style>

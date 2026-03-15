@@ -220,13 +220,13 @@ const wordCount = computed(() => {
 
 <style scoped>
 .markdown-editor {
-    border: 1px solid #e1e1e1;
-    border-radius: 8px;
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-medium);
     overflow: hidden;
-    background: white;
+    background: var(--bg-card);
     display: flex;
     flex-direction: column;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .markdown-editor.fullscreen {
@@ -245,8 +245,8 @@ const wordCount = computed(() => {
     display: flex;
     align-items: center;
     padding: 8px 12px;
-    background: #f8f9fa;
-    border-bottom: 1px solid #e1e1e1;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-light);
     flex-wrap: wrap;
     gap: 4px;
 }
@@ -264,28 +264,26 @@ const wordCount = computed(() => {
     height: 32px;
     border: 1px solid transparent;
     background: transparent;
-    border-radius: 4px;
+    border-radius: var(--radius-small);
     cursor: pointer;
     font-size: 14px;
-    color: #333;
+    color: var(--text-primary);
     transition: all 0.2s ease;
 }
 
 .toolbar-btn:hover {
-    background: #e9ecef;
-    border-color: #dee2e6;
+    background: var(--bg-hover);
 }
 
 .toolbar-btn.active {
-    background: #409eff;
+    background: var(--zhihu-blue);
     color: white;
-    border-color: #409eff;
 }
 
 .toolbar-divider {
     width: 1px;
     height: 24px;
-    background: #dee2e6;
+    background: var(--border-normal);
     margin: 0 8px;
 }
 
@@ -294,13 +292,13 @@ const wordCount = computed(() => {
     display: flex;
     gap: 12px;
     font-size: 12px;
-    color: #6c757d;
+    color: var(--text-secondary);
 }
 
 .toolbar-stats span {
     padding: 2px 8px;
-    background: #e9ecef;
-    border-radius: 4px;
+    background: var(--bg-hover);
+    border-radius: var(--radius-small);
 }
 
 /* 编辑区域 */
@@ -331,10 +329,12 @@ const wordCount = computed(() => {
     line-height: 1.6;
     outline: none;
     box-sizing: border-box;
+    background: var(--bg-card);
+    color: var(--text-primary);
 }
 
 .editor-textarea::placeholder {
-    color: #aaa;
+    color: var(--text-tertiary);
 }
 
 /* 预览区域 */
@@ -342,10 +342,11 @@ const wordCount = computed(() => {
     flex: 1;
     padding: 16px;
     overflow-y: auto;
-    background: #fafafa;
-    border-left: 1px solid #e1e1e1;
+    background: var(--bg-page);
+    border-left: 1px solid var(--border-light);
     line-height: 1.8;
     font-size: 15px;
+    color: var(--text-primary);
 }
 
 .preview-wrapper :deep(h1),
@@ -358,17 +359,18 @@ const wordCount = computed(() => {
     margin-bottom: 16px;
     font-weight: 600;
     line-height: 1.25;
+    color: var(--text-primary);
 }
 
 .preview-wrapper :deep(h1) {
     font-size: 2em;
-    border-bottom: 1px solid #eaecef;
+    border-bottom: 1px solid var(--border-light);
     padding-bottom: 0.3em;
 }
 
 .preview-wrapper :deep(h2) {
     font-size: 1.5em;
-    border-bottom: 1px solid #eaecef;
+    border-bottom: 1px solid var(--border-light);
     padding-bottom: 0.3em;
 }
 
@@ -385,9 +387,10 @@ const wordCount = computed(() => {
     padding: 0.2em 0.4em;
     margin: 0;
     font-size: 85%;
-    background-color: rgba(27, 31, 35, 0.05);
-    border-radius: 3px;
+    background-color: var(--bg-hover);
+    border-radius: var(--radius-small);
     font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    color: var(--text-primary);
 }
 
 .preview-wrapper :deep(pre) {
@@ -395,8 +398,8 @@ const wordCount = computed(() => {
     overflow: auto;
     font-size: 85%;
     line-height: 1.45;
-    background-color: #f6f8fa;
-    border-radius: 3px;
+    background-color: var(--bg-page);
+    border-radius: var(--radius-small);
 }
 
 .preview-wrapper :deep(pre code) {
@@ -413,8 +416,8 @@ const wordCount = computed(() => {
 
 .preview-wrapper :deep(blockquote) {
     padding: 0 1em;
-    color: #6a737d;
-    border-left: 0.25em solid #dfe2e5;
+    color: var(--text-secondary);
+    border-left: 0.25em solid var(--border-normal);
     margin: 0 0 16px 0;
 }
 
@@ -426,7 +429,7 @@ const wordCount = computed(() => {
 }
 
 .preview-wrapper :deep(a) {
-    color: #409eff;
+    color: var(--zhihu-blue);
     text-decoration: none;
 }
 
@@ -449,19 +452,19 @@ const wordCount = computed(() => {
 .preview-wrapper :deep(table th),
 .preview-wrapper :deep(table td) {
     padding: 6px 13px;
-    border: 1px solid #dfe2e5;
+    border: 1px solid var(--border-normal);
 }
 
 .preview-wrapper :deep(table tr) {
-    background-color: #fff;
+    background-color: var(--bg-card);
 }
 
 .preview-wrapper :deep(table tr:nth-child(2n)) {
-    background-color: #f6f8fa;
+    background-color: var(--bg-page);
 }
 
 .empty-preview {
-    color: #999;
+    color: var(--text-tertiary);
     font-style: italic;
     text-align: center;
     padding: 40px;
@@ -473,21 +476,21 @@ const wordCount = computed(() => {
         justify-content: flex-start;
         overflow-x: auto;
     }
-    
+
     .toolbar-stats {
         margin-left: 0;
         margin-top: 8px;
         width: 100%;
         justify-content: flex-start;
     }
-    
+
     .editor-container {
         flex-direction: column;
     }
-    
+
     .preview-wrapper {
         border-left: none;
-        border-top: 1px solid #e1e1e1;
+        border-top: 1px solid var(--border-light);
     }
 }
 </style>

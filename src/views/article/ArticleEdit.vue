@@ -351,7 +351,7 @@ const handleSave = async () => {
     justify-content: center;
     font-size: 48px;
     margin: 0 auto 20px;
-    animation: scaleIn 0.3s ease-out;
+    animation: scaleIn 0.2s ease-out;
 }
 
 @keyframes scaleIn {
@@ -371,15 +371,15 @@ const handleSave = async () => {
 }
 
 .success-content p {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
 .publish-form {
-    background: white;
+    background: var(--bg-card);
     padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
 }
 
 .global-error {
@@ -404,7 +404,7 @@ const handleSave = async () => {
     margin-bottom: 8px;
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .required {
@@ -415,17 +415,17 @@ const handleSave = async () => {
 .form-input {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #d9d9d9;
-    border-radius: 4px;
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-small);
     font-size: 14px;
-    transition: all 0.3s;
+    transition: all 0.2s ease;
     outline: none;
     box-sizing: border-box;
 }
 
 .form-input:focus {
-    border-color: #409eff;
-    box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+    border-color: var(--zhihu-blue);
+    box-shadow: 0 0 0 2px var(--zhihu-blue-light);
 }
 
 .form-input.input-error {
@@ -433,6 +433,7 @@ const handleSave = async () => {
 }
 
 .form-input.input-error:focus {
+    border-color: #ff4d4f;
     box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
 }
 
@@ -454,17 +455,17 @@ const handleSave = async () => {
     gap: 12px;
     margin-top: 30px;
     padding-top: 20px;
-    border-top: 1px solid #e8e8e8;
+    border-top: 1px solid var(--border-light);
 }
 
 .btn {
     padding: 12px 24px;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-small);
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -476,22 +477,23 @@ const handleSave = async () => {
 }
 
 .btn-save {
-    background: #f5f5f5;
-    color: #333;
+    background: var(--bg-page);
+    color: var(--text-primary);
 }
 
 .btn-save:hover:not(:disabled) {
-    background: #e6e6e6;
+    background: var(--bg-hover);
 }
 
 .btn-publish {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--zhihu-blue);
     color: white;
 }
 
 .btn-publish:hover:not(:disabled) {
+    background: var(--zhihu-blue-hover);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3);
 }
 
 /* 响应式设计 */

@@ -239,23 +239,23 @@ onMounted(() => {
 }
 
 .reply-count {
-    color: #86909c;
+    color: var(--text-tertiary);
     font-size: 13px;
 }
 
 .toggle-btn {
-    background: #f2f3f5;
+    background: var(--bg-page);
     border: none;
-    color: #1890ff;
+    color: var(--zhihu-blue);
     cursor: pointer;
     font-size: 13px;
     padding: 6px 12px;
-    border-radius: 6px;
-    transition: all 0.2s;
+    border-radius: var(--radius-small);
+    transition: all 0.2s ease;
 }
 
 .toggle-btn:hover {
-    background: #e6f7ff;
+    background: var(--zhihu-blue-light);
 }
 
 /* 子评论区域 */
@@ -263,9 +263,9 @@ onMounted(() => {
     margin-left: 56px;
     margin-top: 12px;
     padding: 12px 16px;
-    background: #f7f8fa;
-    border-radius: 8px;
-    border-left: 3px solid #1890ff;
+    background: var(--bg-page);
+    border-radius: var(--radius-medium);
+    border-left: 2px solid var(--zhihu-blue);
 }
 
 /* 回复输入框 */
@@ -275,9 +275,9 @@ onMounted(() => {
     margin-top: 16px;
     margin-left: 56px;
     padding: 16px;
-    background-color: #f7f8fa;
-    border-radius: 10px;
-    border: 1px solid #e5e6eb;
+    background-color: var(--bg-page);
+    border-radius: var(--radius-medium);
+    border: 1px solid var(--border-light);
 }
 
 .reply-avatar img {
@@ -285,7 +285,7 @@ onMounted(() => {
     height: 32px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #e5e6eb;
+    border: 2px solid var(--border-light);
 }
 
 .reply-form {
@@ -298,17 +298,17 @@ onMounted(() => {
 .reply-text-input {
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid #d4d6da;
-    border-radius: 8px;
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-small);
     font-size: 14px;
     outline: none;
-    transition: all 0.3s;
-    background: #fff;
+    transition: all 0.2s ease;
+    background: var(--bg-card);
 }
 
 .reply-text-input:focus {
-    border-color: #1890ff;
-    box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+    border-color: var(--zhihu-blue);
+    box-shadow: 0 0 0 2px var(--zhihu-blue-light);
 }
 
 .reply-actions {
@@ -320,33 +320,33 @@ onMounted(() => {
 .cancel-btn,
 .submit-btn {
     padding: 8px 20px;
-    border-radius: 6px;
+    border-radius: var(--radius-small);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
 }
 
 .cancel-btn {
-    background: #fff;
-    border: 1px solid #d4d6da;
-    color: #4e5969;
+    background: var(--bg-card);
+    border: 1px solid var(--border-normal);
+    color: var(--text-secondary);
 }
 
 .cancel-btn:hover {
-    border-color: #1890ff;
-    color: #1890ff;
+    border-color: var(--zhihu-blue);
+    color: var(--zhihu-blue);
 }
 
 .submit-btn {
-    background: #1890ff;
-    border: 1px solid #1890ff;
+    background: var(--zhihu-blue);
+    border: 1px solid var(--zhihu-blue);
     color: #fff;
 }
 
 .submit-btn:hover {
-    background: #40a9ff;
-    border-color: #40a9ff;
+    background: var(--zhihu-blue-hover);
+    border-color: var(--zhihu-blue-hover);
     transform: translateY(-1px);
 }
 

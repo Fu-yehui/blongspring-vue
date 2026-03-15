@@ -8,7 +8,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   size: 'medium',
-  color: '#409eff',
+  color: '#0084FF',
   text: '加载中...',
   fullScreen: false
 })
@@ -93,30 +93,29 @@ const spinnerSize = sizeMap[props.size]
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.95);
   z-index: 9999;
-  backdrop-filter: blur(4px);
 }
 
 .loading-spinner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 /* SVG 圆环动画 */
 .spinner-circle {
-  animation: rotate 1.5s linear infinite;
+  animation: rotate 1.2s linear infinite;
 }
 
 .spinner-track {
-  opacity: 0.3;
+  opacity: 0.2;
 }
 
 .spinner-indicator {
   transform-origin: center;
-  animation: dash 1.5s ease-in-out infinite;
+  animation: dash 1.2s ease-in-out infinite;
 }
 
 @keyframes rotate {
@@ -143,18 +142,18 @@ const spinnerSize = sizeMap[props.size]
 /* 脉冲点动画 */
 .pulse-dots {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
 .pulse-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background-color: var(--dot-color);
-  animation: pulse 1.4s ease-in-out infinite;
+  animation: pulse 1.2s ease-in-out infinite;
   animation-delay: var(--animation-delay);
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 @keyframes pulse {
@@ -170,8 +169,8 @@ const spinnerSize = sizeMap[props.size]
 
 /* 加载文字 */
 .loading-text {
-  font-size: 0.95rem;
-  color: #606266;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   margin: 0;
   font-weight: 500;
   letter-spacing: 0.5px;
@@ -180,49 +179,19 @@ const spinnerSize = sizeMap[props.size]
 
 @keyframes textFade {
   0%, 100% {
-    opacity: 0.6;
+    opacity: 0.5;
   }
   50% {
     opacity: 1;
   }
 }
 
-/* 可选：第二种样式 - 双圆环 */
-.loading-spinner.alt-style .spinner-circle {
-  animation: none;
-}
-
-.loading-spinner.alt-style .spinner-track {
-  stroke: rgba(64, 158, 255, 0.2);
-}
-
-.loading-spinner.alt-style .spinner-indicator {
-  animation: rotate 2s linear infinite;
-  transform-origin: center;
-}
-
-/* 可选：第三种样式 - 简单旋转 */
-.simple-spinner {
-  width: v-bind('`${spinnerSize}px`');
-  height: v-bind('`${spinnerSize}px`');
-  border: 3px solid #e0e0e0;
-  border-top-color: v-bind('color');
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
 /* 响应式调整 */
 @media (max-width: 768px) {
   .loading-container {
-    padding: 30px 15px;
+    padding: 24px 12px;
   }
-  
+
   .loading-text {
     font-size: 0.85rem;
   }
